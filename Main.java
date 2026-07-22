@@ -76,6 +76,7 @@ class Main {
         JMenuBar menubar = new JMenuBar(); // メニューバーを作成
         JMenu newMenu = new JMenu("新規作成"); // メニューバーに「新規作成」を作成
         JMenu saveMenu = new JMenu("保存"); // メニューバーに「保存」を作成
+        JMenu generateMenu = new JMenu("出力"); // メニューバーに「出力」を作成
         JMenu openMenu = new JMenu("開く"); // メニューバーに「開く」を作成
 
         JMenuItem updateMenuItem = new JMenuItem("上書き保存"); // 「保存」メニュー内に「上書き保存」を作成
@@ -83,6 +84,7 @@ class Main {
 
         menubar.add(newMenu); // メニューバーに「新規作成」を設置
         menubar.add(saveMenu); // メニューバーに「保存」を設置
+        menubar.add(generateMenu); // メニューバーに「出力」を設置
         menubar.add(openMenu); // メニューバーに「開く」を設置
 
         saveMenu.add(updateMenuItem); // 「保存」メニュー内に「上書き保存」を設置
