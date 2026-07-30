@@ -1,3 +1,8 @@
+package sample.jackson;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -81,6 +86,7 @@ class Main {
 
         JMenuItem updateMenuItem = new JMenuItem("上書き保存"); // 「保存」メニュー内に「上書き保存」を作成
         JMenuItem nameMenuItem = new JMenuItem("名前をつけて保存"); // 「保存」メニュー内に「名前をつけて保存」を作成
+        JMenuItem configMenuItem = new JMenuItem("コンフィグ情報の保存"); // 「保存」メニュー内に「コンフィグ情報の保存」を作成
 
         menubar.add(newMenu); // メニューバーに「新規作成」を設置
         menubar.add(saveMenu); // メニューバーに「保存」を設置
@@ -89,10 +95,19 @@ class Main {
 
         saveMenu.add(updateMenuItem); // 「保存」メニュー内に「上書き保存」を設置
         saveMenu.add(nameMenuItem); // 「保存」メニュー内に「名前をつけて保存保存」を設置
+        saveMenu.add(configMenuItem); // 「保存」メニュー内に「コンフィグ情報の保存」を設置
 
         frame.setJMenuBar(menubar); // メニューバーを設置
 
         frame.setVisible(true); // フレームを表示
+
+        configMenuItem.addActionListener(e ->
+            configSave(frame, fontCombo, fontSizeSpinner)
+        );
+
+        nameMenuItem.addActionListener(e ->
+            nameSave(titleText, fontCombo, fontSizeSpinner, novelTextArea)
+        );
 
         fontCombo.addActionListener(e ->
             updateFont(fontCombo, fontSizeSpinner, novelTextArea));
@@ -126,6 +141,26 @@ class Main {
 
     }
 
+    private static void configSave(
+        JFrame frame,
+        JComboBox<String> fontCombo,
+        JSpinner fontSizeSpinner
+    ) {
+        Dimension windowSize = frame.getSize();
+        int x = frame.getX();
+        int y = frame.getY();
+
+    }
+
+    private static void nameSave(
+        JTextField titleText,
+        JComboBox<String> fontCombo,
+        JSpinner fontSizeSpinner,
+        JTextArea novelTextArea
+    ) {
+
+    }
+
     private static void updateFont(
         JComboBox<String> fontCombo,
         JSpinner fontSizeSpinner,
@@ -142,3 +177,10 @@ class Main {
 }
 }
 
+public class configData {
+    private Dimension windowSize;
+    private int x;
+    private int y;
+    private String font;
+    private int fontSize;
+}
