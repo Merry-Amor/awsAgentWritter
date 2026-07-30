@@ -1,9 +1,12 @@
-package sample.jackson;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.awt.*;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -14,12 +17,35 @@ class Main {
         JFrame frame = new JFrame("AWsConnecterWritter"); // メインフレームの作成
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // 閉じるボタンを押した時にアプリを終了する
 
-        Dimension screen = Toolkit.getDefaultToolkit().getScreenSize(); // モニタサイズを取得
-        frame.setSize(
-            (int)(screen.width * 0.6),
-            (int)(screen.height * 0.8)
-        ); // ウィンドウサイズを決定。モニタサイズに対して横は60%、縦は80%
-        frame.setLocationRelativeTo(null); // 画面中央にウィンドウを表示
+        Boolean isCongifReaded = false;
+
+        ConfigData config = new ConfigData();
+
+        if (Files.exists(AppPaths.getConfigFile())) {
+            isCongifReaded = true;
+            ObjectMapper mapper = new ObjectMapper();
+            try {
+                config =
+                    mapper.readValue(
+                        AppPaths.getConfigFile().toFile(),
+                        ConfigData.class
+                    ); // 既にコンフィグデータがある場合、コンフィグデータを読み込む
+                frame.setSize(
+                    (int)(config.getWindowSize().width * 0.6),
+                    (int)(config.getWindowSize().height * 0.8)
+                );
+                frame.setLocation(config.getX(), config.getY());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        } else {
+            Dimension screen = Toolkit.getDefaultToolkit().getScreenSize(); // モニタサイズを取得
+            frame.setSize(
+                (int)(screen.width * 0.6),
+                (int)(screen.height * 0.8)
+            ); // ウィンドウサイズを決定。モニタサイズに対して横は60%、縦は80%
+            frame.setLocationRelativeTo(null); // 画面中央にウィンドウを表示
+        }
 
         JLabel titleLabel = new JLabel("タイトル");
         JTextField titleText = new JTextField(20); // タイトルを入力するテキストフィールドを作成
@@ -38,6 +64,12 @@ class Main {
 
         SpinnerNumberModel fontSizeSpinnerModel = new SpinnerNumberModel(11, 11, 100, 1);
         JSpinner  fontSizeSpinner= new JSpinner(fontSizeSpinnerModel);
+
+        if(isCongifReaded) {
+            fontCombo.setSelectedItem(config.getFont());
+            fontSizeSpinner.setValue(config.getFontSize());
+            updateFont(fontCombo, fontSizeSpinner, novelTextArea);
+        };
 
         JButton rubyButton = new JButton("ルビ"); // ルビボタンを追加
         JButton pointButton = new JButton("傍点"); // 傍点ボタンを追加
@@ -146,9 +178,27 @@ class Main {
         JComboBox<String> fontCombo,
         JSpinner fontSizeSpinner
     ) {
-        Dimension windowSize = frame.getSize();
-        int x = frame.getX();
-        int y = frame.getY();
+
+        String selectedFont = (String) fontCombo.getSelectedItem();
+        int selectedFontSize = (Integer) fontSizeSpinner.getValue();
+
+        ConfigData config = new ConfigData(); // JSON作成用のクラスを宣言
+        config.setWindowSize(frame.getSize());
+        config.setX(frame.getX());
+        config.setY(frame.getY());
+        config.setFont(selectedFont);
+        config.setFontSize(selectedFontSize);
+
+        ObjectMapper mapper = new ObjectMapper();
+        try {
+            mapper.writeValue(AppPaths.getConfigFile().toFile(), config); // JSONに書き込み
+        } catch (JsonProcessingException e) {
+            e.printStackTrace();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        JOptionPane.showMessageDialog(null, "コンフィグ情報を保存しました！\n" +  AppPaths.getConfigFile());
 
     }
 
