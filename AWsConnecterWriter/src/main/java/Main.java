@@ -176,11 +176,3 @@ class Main {
     }
 }
 }
-
-public class configData {
-    private Dimension windowSize;
-    private int x;
-    private int y;
-    private String font;
-    private int fontSize;
-}

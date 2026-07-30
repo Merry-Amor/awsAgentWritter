@@ -8,7 +8,7 @@ import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
-public class configData {
+public class ConfigData {
     private Dimension windowSize;
     private int x;
     private int y;
