@@ -74,7 +74,7 @@ class Main {
         JButton rubyButton = new JButton("ルビ"); // ルビボタンを追加
         JButton pointButton = new JButton("傍点"); // 傍点ボタンを追加
 
-        JLabel textnumLabel = new JLabel("0文字");
+        JLabel textnumLabel = new JLabel("0文字"); // 文字数を表示するラベルを設置
 
         // タイトルパネルの配置
         JPanel titlePanel = new JPanel();
